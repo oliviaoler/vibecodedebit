@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Debit & Credit Trainer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      width: 340px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 10px;
+    }
+    .account {
+      font-size: 18px;
+      margin: 16px 0;
+      font-weight: bold;
+    }
+    button {
+      padding: 10px 16px;
+      margin: 8px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .debit { background: #e3f2fd; }
+    .credit { background: #fce4ec; }
+    .feedback {
+      margin-top: 14px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Debit or Credit?</h2>
+    <p>Click where this account normally increases</p>
+    <div class="account" id="account"></div>
+    <button class="debit" onclick="check('debit')">Debit</button>
+    <button class="credit" onclick="check('credit')">Credit</button>
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+  <script>
+    const accounts = [
+      { name: 'Cash', answer: 'debit' },
+      { name: 'Accounts Receivable', answer: 'debit' },
+      { name: 'Supplies', answer: 'debit' },
+      { name: 'Equipment', answer: 'debit' },
+      { name: 'Accounts Payable', answer: 'credit' },
+      { name: 'Unearned Revenue', answer: 'credit' },
+      { name: 'Common Stock', answer: 'credit' },
+      { name: 'Service Revenue', answer: 'credit' },
+      { name: 'Rent Expense', answer: 'debit' },
+      { name: 'Wages Expense', answer: 'debit' }
+    ];
+
+    let current;
+
+    function newQuestion() {
+      document.getElementById('feedback').textContent = '';
+      current = accounts[Math.floor(Math.random() * accounts.length)];
+      document.getElementById('account').textContent = current.name;
+    }
+
+    function check(choice) {
+      const feedback = document.getElementById('feedback');
+      if (choice === current.answer) {
+        feedback.textContent = 'Correct!';
+        feedback.style.color = 'green';
+      } else {
+        feedback.textContent = 'Not quite — try the other side.';
+        feedback.style.color = 'red';
+      }
+      setTimeout(newQuestion, 1200);
+    }
+
+    newQuestion();
+  </script>
+</body>
+</html>
+
